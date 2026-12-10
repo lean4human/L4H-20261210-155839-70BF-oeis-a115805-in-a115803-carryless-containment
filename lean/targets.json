@@ -24,6 +24,30 @@
           "value": "这个猜想研究对任意二进制长度的自然数，一个通常乘积与二进制无进位乘积相等的条件能否推出另一个这样的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The binary recursion returns zero at zero. Both defining equalities hold at k equal to zero, and the Lean natural-number binder covers every even and odd positive value as well.",
+        "correspondence": {
+          "conclusion": "For that same number the A115803 defining equality must hold, using ordinary factor 11 and carryless factor 31. The source conjectured subsequence direction is precisely the arrow in the Lean proposition.",
+          "correspondence": "The definition and implication in the README and both translations align with the frozen Lean target and the exact fixed theorem D5.S1.Digit.Admissibility.CarrylessThirteenElevenContainment.result via carryless_eq.",
+          "definitions": "C is A048720, the ordinary integer encoding of the product of binary polynomials over the field of two elements. The pinned convolution theorem identifies it with the exact even-odd XOR recursion in the frozen definition.",
+          "hypotheses": "The single hypothesis is the A115805 defining equality for a nonnegative natural number, using ordinary factor 13 and carryless factor 29. No additional hypotheses appear.",
+          "reviewer": "site-review-SgpcR1YsrJp2V4_BMY0tF4cuthODY7FeIWiyVPo-Lrw",
+          "scope": "This is the single cross-referenced containment conjecture in the retained source, with unrestricted natural inputs including zero. The other sequence references and stated doubling property do not constitute separately requested conjectures in A115803.",
+          "source_statement": "OEIS A115803 revision 13, CROSSREFS at archived HTML line 299, explicitly describes A115805 as a conjectured subsequence. The NAME and PROG fields specify the membership predicates and carryless multiplication."
+        },
+        "dependencies": "The target depends on Mathlib natural number recursion, ordinary multiplication and XOR. The later solution imports Target and the exact fixed Trureturing containment module and rewrites using its convolution correspondence.",
+        "domains": "Both multiplication arguments are natural numbers. The quantified variable k ranges over all natural numbers without a bound, and the binary digits represent polynomials with finite support.",
+        "evidence": {
+          "audit_sha256": "7240b8a0c13c7675a0df6398238292c5d2e8a362aaf53e6cc08f1633597fe2ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd277cb1fde506451e448cca7c0cfb6211690028463c1d10f81651287510d66b"
+        },
+        "nonvacuity": "The source includes zero and has positive premise instances, for example k equal to 3, since the XOR of 29 and 58 equals ordinary 13 times 3.",
+        "preparer": "site-publication-e27d4f730cb501fab6740c1fe260712f70b8a97b",
+        "reviewer": "site-review-SgpcR1YsrJp2V4_BMY0tF4cuthODY7FeIWiyVPo-Lrw",
+        "source_sha256": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445",
+        "target_digest": "0b47d35f434842a8c861ad8d354a092d8069784f5cde17d6d13c78de8f9a7218"
+      },
       "source": {
         "authors": [
           "Antti Karttunen"
@@ -34,7 +58,7 @@
         "revision": "e27d4f730cb501fab6740c1fe260712f70b8a97b",
         "sha256": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b47d35f434842a8c861ad8d354a092d8069784f5cde17d6d13c78de8f9a7218"
     }
   }

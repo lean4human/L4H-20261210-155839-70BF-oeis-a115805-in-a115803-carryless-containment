@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For nonnegative integers $u$ and $k$, let $C(u,k)$ be their binary carryless product (OEIS A048720). Read their binary digits as coefficients of polynomials over $\\mathbb{F}_2$, multiply the polynomials, and read the product coefficients as the binary digits of a nonnegative integer.",
+      "id": "carryless-product",
+      "lean_fragment": "def a115803Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is every term of OEIS A115805 also a term of OEIS A115803? Equivalently, does the implication\n$$\n13k=C(29,k)\\ \\Longrightarrow\\ 11k=C(31,k)\n$$\nhold for every nonnegative integer $k$?",
+      "id": "containment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 13 * k = a115803Carryless 29 k → 11 * k = a115803Carryless 31 k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same nonnegative integer $k$, including zero, appears in both equalities. The products $13k$ and $11k$ use ordinary multiplication.",
+      "id": "domain-and-products",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 13 * k = a115803Carryless 29 k → 11 * k = a115803Carryless 31 k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e27d4f730cb501fab6740c1fe260712f70b8a97b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target represents the A115805-to-A115803 containment as a universal implication on the same natural number. The binary recursion expresses the full polynomial product over the two-element field. It supports a direct citation of the fixed containment theorem.",
+      "credit": "Antti Karttunen is credited for the two sequence entries and the binary carryless operation. The retained A115803 entry records the conjecture, and Trureturing supplies the complete fixed Lean theorem and the convolution correspondence. The original entry is credited to 2006 and the exact first proposal date remains unestablished.",
+      "motivation": "The two OEIS sequences compare ordinary natural-number multiplication with binary polynomial multiplication by fixed but different multiplier pairs. Their conjectured containment concerns all binary lengths.",
+      "statement": "For nonnegative integers $u$ and $k$, let $C(u,k)$ be their binary carryless product (OEIS A048720). Read their binary digits as coefficients of polynomials over $\\mathbb{F}_2$, multiply the polynomials, and read the product coefficients as the binary digits of a nonnegative integer.\n\nIs every term of OEIS A115805 also a term of OEIS A115803? Equivalently, does the implication\n$$\n13k=C(29,k)\\ \\Longrightarrow\\ 11k=C(31,k)\n$$\nhold for every nonnegative integer $k$?",
+      "title": "Containment of OEIS A115805 in A115803 under binary carryless multiplication"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标用一个自然数上的全称蕴含表达 A115805 包含于 A115803。二进制递推实现二元域上的完整多项式乘积，并可直接引用固定的包含定理。",
+      "credit": "Antti Karttunen 是两项数列条目及无进位乘法条目的署名作者。冻结所依据的 A115803 条目记载包含猜想，Trureturing 给出完整的固定 Lean 定理及卷积对应定理。条目署年为 2006 年，首次提出该猜想的确切日期尚待考。",
+      "motivation": "两个整数数列分别规定通常乘法与二进制无进位乘法相等的条件。猜想比较两对固定乘数所确定的解集，范围涵盖任意二进制长度。",
+      "statement": "对于非负整数 $u$ 和 $k$，记 $C(u,k)$ 为它们的二进制无进位乘积（OEIS A048720）。把两个数的二进制位读作 $\\mathbb{F}_2$ 上的多项式系数，将多项式相乘，再把乘积的系数读作一个非负整数的二进制位。\n\nOEIS A115805 的每一项是否都属于 OEIS A115803？等价地，以下蕴含式对每个非负整数 $k$ 是否都成立？\n$$\n13k=C(29,k)\\ \\Longrightarrow\\ 11k=C(31,k)\n$$",
+      "title": "OEIS A115805 包含于 A115803 的二进制无进位乘法猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155839-70BF-oeis-a115805-in-a115803-carryless-containment",
+  "review_scope": {
+    "boundary_cases": "The binary recursion returns zero at zero. Both defining equalities hold at k equal to zero, and the Lean natural-number binder covers every even and odd positive value as well.",
+    "correspondence": {
+      "conclusion": "For that same number the A115803 defining equality must hold, using ordinary factor 11 and carryless factor 31. The source conjectured subsequence direction is precisely the arrow in the Lean proposition.",
+      "correspondence": "The definition and implication in the README and both translations align with the frozen Lean target and the exact fixed theorem D5.S1.Digit.Admissibility.CarrylessThirteenElevenContainment.result via carryless_eq.",
+      "definitions": "C is A048720, the ordinary integer encoding of the product of binary polynomials over the field of two elements. The pinned convolution theorem identifies it with the exact even-odd XOR recursion in the frozen definition.",
+      "hypotheses": "The single hypothesis is the A115805 defining equality for a nonnegative natural number, using ordinary factor 13 and carryless factor 29. No additional hypotheses appear.",
+      "reviewer": "site-review-SgpcR1YsrJp2V4_BMY0tF4cuthODY7FeIWiyVPo-Lrw",
+      "scope": "This is the single cross-referenced containment conjecture in the retained source, with unrestricted natural inputs including zero. The other sequence references and stated doubling property do not constitute separately requested conjectures in A115803.",
+      "source_statement": "OEIS A115803 revision 13, CROSSREFS at archived HTML line 299, explicitly describes A115805 as a conjectured subsequence. The NAME and PROG fields specify the membership predicates and carryless multiplication."
+    },
+    "dependencies": "The target depends on Mathlib natural number recursion, ordinary multiplication and XOR. The later solution imports Target and the exact fixed Trureturing containment module and rewrites using its convolution correspondence.",
+    "domains": "Both multiplication arguments are natural numbers. The quantified variable k ranges over all natural numbers without a bound, and the binary digits represent polynomials with finite support.",
+    "nonvacuity": "The source includes zero and has positive premise instances, for example k equal to 3, since the XOR of 29 and 58 equals ordinary 13 times 3.",
+    "preparer": "site-publication-e27d4f730cb501fab6740c1fe260712f70b8a97b",
+    "reviewer": "site-review-SgpcR1YsrJp2V4_BMY0tF4cuthODY7FeIWiyVPo-Lrw",
+    "source_sha256": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445",
+    "target_digest": "0b47d35f434842a8c861ad8d354a092d8069784f5cde17d6d13c78de8f9a7218"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Antti Karttunen"
+    ],
+    "locator": "OEIS A115803 revision 13, CROSSREFS, “A115805 (conjectured subsequence)”. The CROSSREFS in A115805 revision 14 gives the same containment direction. The NAME fields define both sequences and A048720 defines the operation.",
+    "path": "README.md",
+    "prior_credit": "Antti Karttunen is credited for the two sequence entries and A048720. Trureturing proved the full implication in CarrylessThirteenElevenContainment.result.",
+    "revision": "e27d4f730cb501fab6740c1fe260712f70b8a97b",
+    "sha256": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445"
+  },
+  "source_digest": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445",
+  "sources": {
+    "README.md": {
+      "sha256": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Multiply the binary polynomials encoded by the two natural numbers over the field with two elements. -/\ndef a115803Carryless (u k : ℕ) : ℕ :=\n  k.evenOddRec 0 (fun _ r => 2 * r) (fun _ r => (2 * r) ^^^ u)\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 13 * k = a115803Carryless 29 k → 11 * k = a115803Carryless 31 k\n",
+    "state": "preparing",
+    "target_digest": "0b47d35f434842a8c861ad8d354a092d8069784f5cde17d6d13c78de8f9a7218"
+  },
+  "target_id": "proposition"
+}
