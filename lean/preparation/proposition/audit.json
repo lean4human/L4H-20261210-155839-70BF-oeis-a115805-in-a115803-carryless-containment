@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base branch returns zero when k is zero, as multiplication by the zero polynomial requires. The recursion also accepts a zero first argument and applies to even and odd natural numbers.",
+      "clause": "carryless-product",
+      "conclusion": "The two calls of a115803Carryless in the proposition denote the same operation C as in the source definitions of A115805 and A115803.",
+      "definitions": "A048720 is the full polynomial product over the field with two elements. Recursing on the low bit of k shifts the shorter product by multiplication by two and adds u by XOR exactly in the odd case. The pinned carryless_eq identifies this recursion with coefficient convolution at every degree.",
+      "dependencies": "The target imports Mathlib for natural-number evenOddRec and bitwise XOR. The pinned CarrylessMultiplierEquivalence.binaryProduct has precisely this definition and its carryless_eq supplies the semantic bridge to the reference convolution.",
+      "hypotheses": "Natural numbers admit finite binary expansions including the all-zero expansion. The source imposes no bound on the lengths of the input or the resulting product, and the definition has no truncation.",
+      "nonvacuity": "The operation is defined for every natural input, including a nonzero example used by the conjecture. For u equal to 29 and k equal to 3, the recursion takes the XOR of 58 and 29 and gives 39.",
+      "quantifiers": "The two natural arguments u and k in the definition cover every finite binary expansion, and the target specializes u to 29 and 31 for an arbitrary natural k.",
+      "scope_and_credit": "The operation comes from Antti Karttunen’s OEIS A048720 revision 62 as documented in the retained archive and the A115803 PROG section. The Lean correspondence uses Trureturing’s fixed semantic bridge at lines 109–117.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is admitted by the source sequence definitions and the archive confirms zero belongs to both. The universal Lean binder includes zero and also all positive natural numbers, with no binary length bound.",
+      "clause": "containment",
+      "conclusion": "The CROSSREFS phrase A115805 (conjectured subsequence) in A115803 states inclusion of A115805 in A115803. The proposition concludes exactly 11 * k = a115803Carryless 31 k for the same k.",
+      "definitions": "The A115805 NAME is visible in the link title at A115803 HTML line 299 and gives ordinary 13 times k equal to A048720(29,k). A115803 NAME at line 131 gives ordinary 11 times k equal to A048720(31,k). Both use the defined binary polynomial product.",
+      "dependencies": "Membership is reduced to the two defining predicates and the binary polynomial product. For the later proof, the fixed result theorem has this exact universal implication and uses the fixed carryless_eq to identify its two products with the target recursion.",
+      "hypotheses": "The sole premise in the source membership implication is the equality characterizing an A115805 term. The Lean premise is exactly ordinary 13 * k equal to a115803Carryless 29 k.",
+      "nonvacuity": "Both source equalities hold at zero. A positive witness to the premise is k equal to 3, since 29 XOR 58 equals 39, which is 13 times 3. The target therefore has genuine instances of its antecedent.",
+      "quantifiers": "The README asks whether the implication holds for every nonnegative integer k. Lean binds exactly one universal natural k and places the implication inside that binder.",
+      "scope_and_credit": "The archived OEIS A115803 CROSSREFS at line 299 proposes this direction, corroborated by the retained A115805 revision 14 archive. The original conjecture is credited to Antti Karttunen and the complete fixed Lean solution to Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k equal to zero the recursive product is zero, and both ordinary products are zero. All even and odd values are admitted by Nat and by the product definition.",
+      "clause": "domain-and-products",
+      "conclusion": "The asserted consequent keeps the original k and compares ordinary elevenfold multiplication with the carryless multiplication by 31, in exact agreement with the A115803 membership predicate.",
+      "definitions": "The juxtaposed products 13k and 11k in the mathematical text mean ordinary natural-number multiplication. The frozen Lean expressions use Nat multiplication for those values and a115803Carryless for the two binary products.",
+      "dependencies": "The natural domain and ordinary multiplication are supplied by Mathlib and Lean. The definition of a115803Carryless uses natural binary recursion to implement the distinct source product C.",
+      "hypotheses": "The only conditional assumption is the A115805 membership equality. Natural-number typing supplies the nonnegative domain, and the source explicitly allows k equal to zero.",
+      "nonvacuity": "The zero instance and the positive instance k equal to 3 satisfy the premise. The hypothesis can therefore hold at both the boundary and a nonzero point of the stated domain.",
+      "quantifiers": "The assumptions require a single nonnegative integer k shared by both equalities. Lean uses one natural binder for both occurrences in each of the premise and the conclusion.",
+      "scope_and_credit": "The assumptions reproduce the NAME and PROG semantics in the archived OEIS entry and the natural-number scope in the retained problem note. No converse or classification is required by the stated conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd277cb1fde506451e448cca7c0cfb6211690028463c1d10f81651287510d66b",
+  "repository": "lean4human/L4H-20261210-155839-70BF-oeis-a115805-in-a115803-carryless-containment",
+  "reviewer_operation": "site-review-SgpcR1YsrJp2V4_BMY0tF4cuthODY7FeIWiyVPo-Lrw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The retained A115803 source at HTML lines 131, 148, 277–279 and 294–303 defines the two memberships and the binary polynomial operation and states the precise conjectured inclusion. The archive lines 15–29 and 94–107 corroborate A115805 revision 14, A048720 revision 62, the unrestricted natural domain, and the single containment question. The three clauses cover the operation, the complete implication and the shared-variable assumptions in the frozen README and the exact corresponding Lean fragments. The proof reference is an independently pinned later complete solution with precisely these quantifiers and this direction. The English and Chinese decoded statements retain the same mathematical content and have matching KaTeX formula records.",
+  "source_digest": "8fc848720aaaeb7a815f75c53a47dc1f2065773014b75fefafe00cb9252c2445",
+  "target_id": "proposition"
+}
